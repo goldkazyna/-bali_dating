@@ -51,6 +51,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sites',  # ← ДОБАВЬ
+    # Allauth
+    'allauth',  # ← ДОБАВЬ
+    'allauth.account',  # ← ДОБАВЬ
+    'allauth.socialaccount',  # ← ДОБАВЬ
+    'allauth.socialaccount.providers.google',  # ← ДОБАВЬ
     'apps.users',
 ]
 
@@ -152,3 +158,32 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = False  # Не удалять при закры
 SESSION_SAVE_EVERY_REQUEST = True  # Обновлять сессию при каждом запросе
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+SITE_ID = 1
+
+# Способы аутентификации
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',  # Стандартный (email/password)
+    'allauth.account.auth_backends.AuthenticationBackend',  # Allauth
+]
+
+# Настройки Allauth
+ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_USERNAME_REQUIRED = False
+ACCOUNT_AUTHENTICATION_METHOD = 'email'
+ACCOUNT_EMAIL_VERIFICATION = 'none'  # Пока без верификации email
+SOCIALACCOUNT_AUTO_SIGNUP = True
+LOGIN_REDIRECT_URL = '/admin/'
+ACCOUNT_LOGOUT_REDIRECT_URL = '/login/'
+
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',  # ← ДОБАВЬ ЭТУ СТРОКУ
+]

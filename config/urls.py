@@ -5,7 +5,8 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('apps.users.urls')),  # Подключаем users URLs
+    path('accounts/', include('allauth.urls')),  # ← ДОБАВИЛИ
+    path('', include('apps.users.urls')),
 ]
 
 # Для media файлов в режиме разработки
