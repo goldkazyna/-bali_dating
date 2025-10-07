@@ -7,6 +7,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),  # ← ДОБАВИЛИ
     path('', include('apps.users.urls')),
+    path('profiles/', include('apps.profiles.urls')),  # ← ДОБАВЬТЕ ЭТУ СТРОКУ
 ]
 
 # Для media файлов в режиме разработки

@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount',  # ← ДОБАВЬ
     'allauth.socialaccount.providers.google',  # ← ДОБАВЬ
     'apps.users',
+    'apps.profiles',  # ← ДОБАВЬТЕ ЭТУ СТРОКУ
 ]
 
 MIDDLEWARE = [
@@ -173,8 +174,8 @@ ACCOUNT_USERNAME_REQUIRED = False
 ACCOUNT_AUTHENTICATION_METHOD = 'email'
 ACCOUNT_EMAIL_VERIFICATION = 'none'  # Пока без верификации email
 SOCIALACCOUNT_AUTO_SIGNUP = True
-LOGIN_REDIRECT_URL = '/admin/'
-ACCOUNT_LOGOUT_REDIRECT_URL = '/login/'
+LOGIN_REDIRECT_URL = 'home'
+ACCOUNT_LOGOUT_REDIRECT_URL = 'home'
 
 
 MIDDLEWARE = [
@@ -187,3 +188,9 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware',  # ← ДОБАВЬ ЭТУ СТРОКУ
 ]
+
+# Telegram Bot
+TELEGRAM_BOT_TOKEN = env('TELEGRAM_BOT_TOKEN', default='')
+TELEGRAM_BOT_NAME = env('TELEGRAM_BOT_NAME', default='')
+
+SECURE_CONTENT_TYPE_NOSNIFF = False

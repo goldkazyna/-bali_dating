@@ -2,9 +2,11 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path('', views.home_view, name='home'),  # ← ЭТА СТРОКА ДОЛЖНА БЫТЬ
     path('register/', views.register_view, name='register'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
+    path('telegram/callback/', views.telegram_login_view, name='telegram_login'),
     
     # Восстановление пароля
     path('password-reset/', views.CustomPasswordResetView.as_view(), name='password_reset'),
